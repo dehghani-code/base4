@@ -1,0 +1,29 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  min-height: 82vh;
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+}
+
+.title {
+  margin: 1.2rem 0 1.2rem;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.94;
+  max-width: 16ch;
+}
+
+.text {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+  margin-top: 2.2rem;
+}

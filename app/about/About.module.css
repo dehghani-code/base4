@@ -1,0 +1,218 @@
+.title {
+  font-size: clamp(2.9rem, 7.6vw, 7rem);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.6rem, 4vw, 4rem);
+  max-width: 1100px;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.media {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.mediaFrame {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 70vh, 720px);
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.caption {
+  padding: 0.9rem var(--gutter) 0;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.philosophy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+}
+
+.statement {
+  margin-top: 1.4rem;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  text-transform: none;
+  letter-spacing: 0;
+  max-width: 22ch;
+}
+
+.philosophyText {
+  padding-top: 0.4rem;
+}
+
+.paragraph {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 1.2rem;
+}
+
+.principlesSection {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.4rem, 2.4vw, 2.4rem);
+}
+
+.principle {
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+  height: 100%;
+}
+
+.principleNumber {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.principleTitle {
+  margin: 0.9rem 0 0.8rem;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1;
+}
+
+.principleText {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.vision {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.visionInner {
+  display: flex;
+  justify-content: center;
+}
+
+.quote {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.8vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.12;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.quoteBy {
+  margin-top: 1.6rem;
+  text-align: center;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.team {
+  border-top: 1px solid var(--line);
+}
+
+.member {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.memberName {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.memberRole,
+.memberBased {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.memberBased {
+  text-align: right;
+}
+
+.ctaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.ctaRow p {
+  max-width: 42ch;
+}
+
+@media (max-width: 1000px) {
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .philosophy {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .member {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.4rem;
+  }
+
+  .memberRole {
+    grid-column: 1 / -1;
+  }
+
+  .ctaRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .principles {
+    grid-template-columns: 1fr;
+  }
+}

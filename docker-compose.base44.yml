@@ -1,0 +1,40 @@
+services:
+  web:
+    image: node:22-bookworm
+    working_dir: /workspace
+    restart: on-failure
+    environment:
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+      - NEXT_TELEMETRY_DISABLED=1
+      - WATCHPACK_POLLING=true
+      - DATA_DIR=/workspace/.data
+    volumes:
+      - "${BASE44_PROJECT_ROOT:-.}:/workspace"
+      - forma_node_modules:/workspace/node_modules
+      - forma_next_cache:/workspace/.next
+      - forma_data:/workspace/.data
+    command:
+      - sh
+      - -ec
+      - |
+        if [ ! -d node_modules/next ]; then npm install --no-audit --no-fund; fi
+        exec npm run dev -- --hostname 0.0.0.0 --port 3000
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
+
+volumes:
+  forma_node_modules:
+  forma_next_cache:
+  forma_data:
